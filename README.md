@@ -180,8 +180,8 @@ npm run qr -- https://<владелец>.github.io/<репозиторий>/
 `v1.0.10` — исправление входа в кабинет в уже существующих профилях (30.11.2026):
 
 - https://github.com/Dem0neuS/Momentum/releases/tag/v1.0.10
-- Файлы: `Momentum-1.0.10-x64-setup.exe`, `Momentum-1.0.10-portable.exe`,
-  `Momentum-1.0.10-x64-setup.exe.blockmap`, `latest.yml` (размеры после публикации).
+- Файлы: `Momentum-1.0.10-x64-setup.exe` (112,3 МБ), `Momentum-1.0.10-portable.exe`
+  (112,1 МБ), `Momentum-1.0.10-x64-setup.exe.blockmap` (116 КБ), `latest.yml`.
 - Причина: даже после `1.0.9` старый Service Worker в профиле продолжал отдавать
   закэшированный `index.html` с прежним `connect-src 'self'`. Правильный заголовок
   сервера и старый meta-CSP из кэша действовали одновременно; более строгий
