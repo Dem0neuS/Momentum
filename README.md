@@ -177,6 +177,23 @@ npm run qr -- https://<владелец>.github.io/<репозиторий>/
 
 #### Что выпущено
 
+`v1.0.9` — исправление входа и регистрации в десктопной версии (30.11.2026):
+
+- https://github.com/Dem0neuS/Momentum/releases/tag/v1.0.9
+- Файлы: `Momentum-1.0.9-x64-setup.exe`, `Momentum-1.0.9-portable.exe`,
+  `Momentum-1.0.9-x64-setup.exe.blockmap`, `latest.yml` (точные размеры — после
+  публикации релиза).
+- Причина: Electron ставил ответам встроенного сервера свой CSP-заголовок с
+  `connect-src 'self'`. Вместе с правильной политикой из `index.html` получались
+  две одновременно действующие CSP, и более строгий заголовок блокировал запросы
+  к Supabase. Из-за этого вход и регистрация в `.exe` падали с «Сервер кабинета
+  недоступен», хотя веб-версия и сам Supabase работали.
+- Исправление: заголовок CSP теперь берётся из собранного `dist/index.html`
+  (`electron/csp.cjs`), где Vite уже добавил origin Supabase. Для dev-режима
+  запасная политика подхватывает origin из `VITE_SUPABASE_URL`.
+- Тесты: **124 проверки** — 118 vitest плюс 6 новых тестов CSP
+  (`electron/csp.test.cjs`, `node --test`).
+
 `v1.0.8` — восстановление старых данных, календарь и кабинет без SMTP (20.11.2026):
 
 - https://github.com/Dem0neuS/Momentum/releases/tag/v1.0.8
