@@ -7,7 +7,9 @@
  * userData (IndexedDB через Dexie), то есть переживают перезапуск.
  *
  * Статика отдаётся встроенным HTTP-сервером на 127.0.0.1, а не через
- * file:// — иначе не работают Service Worker, кэш PWA и ES-модули.
+ * file:// — иначе не работают ES-модули и origin-зависимые данные.
+ * Service Worker в десктопе не нужен и при запуске снимается: обновления
+ * ставит electron-updater, а закэшированный index.html мог вернуть старый CSP.
  */
 
 const { app, BrowserWindow, Menu, shell, dialog, session, nativeTheme, ipcMain } = require('electron');
@@ -34,6 +36,24 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy': CSP,
   'X-Content-Type-Options': 'nosniff',
 };
+
+/**
+ * В десктопе Service Worker только мешает: раздаёт встроенный сервер, а
+ * обновления приходят через electron-updater. Закэшированный index.html от
+ * старой сборки мог вернуть прежний meta-CSP и заблокировать запросы к
+ * Supabase. Чистим регистрацию воркера и Cache Storage; IndexedDB и
+ * localStorage (данные пользователя) не трогаем.
+ */
+async function clearDesktopCaches(origin) {
+  try {
+    await session.defaultSession.clearStorageData({
+      origin,
+      storages: ['serviceworkers', 'cachestorage'],
+    });
+  } catch (error) {
+    console.warn('[momentum] не удалось очистить кэш Service Worker', error);
+  }
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -600,8 +620,10 @@ app.whenReady().then(async () => {
   }
   console.log(`[momentum] ${appUrl}`);
 
-  // Разрешаем Service Worker и precache в рамках локального origin.
   if (!isDev) {
+    // Убираем старую регистрацию и закэшированный index.html до открытия окна:
+    // иначе воркер может отдать прежний CSP и снова сломать вход в кабинет.
+    await clearDesktopCaches(appUrl.replace(/\/$/, ''));
     session.defaultSession.setUserAgent(
       `${session.defaultSession.getUserAgent()} Momentum/${app.getVersion()}`,
     );

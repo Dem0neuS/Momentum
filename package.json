@@ -1,7 +1,7 @@
 {
   "name": "momentum",
   "private": true,
-  "version": "1.0.9",
+  "version": "1.0.10",
   "type": "module",
   "description": "Momentum — личный трекер: привычки, тренировки, таблицы и план 3-2-1",
   "author": "Momentum",
@@ -25,7 +25,7 @@
     "journey": "node scripts/journey-runner.mjs",
     "journey:mobile": "node scripts/journey-runner.mjs --mobile",
     "journey:local": "node scripts/journey-runner.mjs --base=http://localhost:5173",
-    "test": "vitest run && node --test electron/csp.test.cjs",
+    "test": "vitest run && node --test electron/csp.test.cjs electron/cache.test.cjs",
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write ."

@@ -11,7 +11,8 @@ import path from 'node:path';
  *
  * Окружение — node: тестируем чистые функции (даты, серии, формулы,
  * метрики, склонения) и сторы на Dexie. IndexedDB подменяет fake-indexeddb,
- * поэтому DOM для этого не нужен.
+ * поэтому DOM для этого не нужен. hookTimeout увеличен, чтобы медленный старт
+ * fake-indexeddb не ронял beforeAll на слабых машинах и в CI.
  */
 export default defineConfig({
   resolve: {
@@ -23,5 +24,6 @@ export default defineConfig({
     include: ['src/**/*.test.ts'],
     environment: 'node',
     setupFiles: ['src/test/setup.ts'],
+    hookTimeout: 20000,
   },
 });
