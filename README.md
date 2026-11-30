@@ -180,9 +180,8 @@ npm run qr -- https://<владелец>.github.io/<репозиторий>/
 `v1.0.9` — исправление входа и регистрации в десктопной версии (30.11.2026):
 
 - https://github.com/Dem0neuS/Momentum/releases/tag/v1.0.9
-- Файлы: `Momentum-1.0.9-x64-setup.exe`, `Momentum-1.0.9-portable.exe`,
-  `Momentum-1.0.9-x64-setup.exe.blockmap`, `latest.yml` (точные размеры — после
-  публикации релиза).
+- Файлы: `Momentum-1.0.9-x64-setup.exe` (112,3 МБ), `Momentum-1.0.9-portable.exe`
+  (112,1 МБ), `Momentum-1.0.9-x64-setup.exe.blockmap` (116 КБ), `latest.yml`.
 - Причина: Electron ставил ответам встроенного сервера свой CSP-заголовок с
   `connect-src 'self'`. Вместе с правильной политикой из `index.html` получались
   две одновременно действующие CSP, и более строгий заголовок блокировал запросы
